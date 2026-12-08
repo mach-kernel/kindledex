@@ -7,5 +7,6 @@
 /research/cache/
 /research/tools/
 *.duckdb
+!/catalog/kindledex.duckdb
 *.duckdb.wal
 *.mobi

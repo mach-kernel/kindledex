@@ -7,7 +7,7 @@ Romanian-Romanian and Romanian-English lookup dictionaries for Kindle, built fro
 **Build on Linux.** Install Git, curl, Rust 1.89 or later with Cargo, and the DuckDB CLI (tested with 1.5.4).
 
 ```sh
-git clone https://github.com/mach-kernel/kindledex.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mach-kernel/kindledex.git
 cd kindledex
 cargo install --locked --version 0.46.3 kindling-mobi
 cargo run --locked --release -- build
@@ -30,14 +30,18 @@ For button models and a Romanian test book, see the [device guide](device-test/R
 
 ## Catalog
 
-Each build replaces the dictionary tables in one DuckDB transaction. Git tracks the [source pins](catalog/sources.tsv) and [per-edition review decisions](catalog/reviews.tsv). Keep `build/sources/` to reproduce a build after upstream downloads change.
+To query the published catalog without building the dictionaries, install Git LFS and the DuckDB CLI. From the checkout, run
 
 ```sh
-duckdb -readonly build/kindledex.duckdb
+git lfs install --local
+git lfs pull --include="catalog/kindledex.duckdb"
+duckdb -readonly catalog/kindledex.duckdb
 ```
 
 - `word_status` lists content availability and review state by headword and edition.
 - `lookup_routes` maps each indexed spelling to its preferred headword.
+
+Local builds write to `build/kindledex.duckdb` in one transaction. Git tracks the [source pins](catalog/sources.tsv) and [per-edition review decisions](catalog/reviews.tsv). Keep `build/sources/` to reproduce a build after upstream downloads change.
 
 ## Lookup accuracy
 
