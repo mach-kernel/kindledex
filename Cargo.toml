@@ -1,0 +1,28 @@
+[package]
+name = "kindledex"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-3.0-or-later"
+description = "Build Romanian lookup dictionaries for Kindle"
+
+[dependencies]
+anyhow = "1"
+bzip2 = "0.6"
+clap = { version = "4", features = ["derive", "env"] }
+csv = "1"
+flate2 = "1"
+html-escape = "0.2"
+indexmap = "2"
+percent-encoding = "2"
+quick-xml = "0.38"
+regex = "1"
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3"
+unicode-casefold = "0.2"
+unicode-normalization = "0.1"
+zip = { version = "9", default-features = false, features = ["deflate"] }

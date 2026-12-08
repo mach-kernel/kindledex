@@ -1,0 +1,7 @@
+<package version="2.0" xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Kindledex RO–{EDITION}</dc:title><dc:language>ro</dc:language>
+<dc:creator>Kindledex</dc:creator><dc:identifier id="uid">kindledex-ro-{edition}</dc:identifier>
+<x-metadata><DictionaryInLanguage>ro</DictionaryInLanguage><DictionaryOutLanguage>{edition}</DictionaryOutLanguage>
+<DefaultLookupIndex>word</DefaultLookupIndex></x-metadata></metadata>
+<manifest><item id="credits" href="credits.html" media-type="application/xhtml+xml"/>{items}</manifest>
+<spine><itemref idref="credits"/>{spine}</spine><guide><reference type="index" title="Index" href="part-0000.html"/></guide></package>

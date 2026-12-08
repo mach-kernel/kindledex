@@ -2,7 +2,7 @@
 
 1. Unzip `kindledex-kindle-test.zip` on the computer and connect the Kindle by
    USB. Copy the three books from the kit's `documents/` tree into the matching
-   folders on the Kindle. For the individual downloads, copy both dictionaries to
+   folders on the Kindle. For a manual install, copy both dictionaries to
    `documents/dictionaries/` if that folder exists. Otherwise use `documents/`.
    Copy `kindledex-test.mobi` to `documents/`. Eject the device.
 2. Open **Kindledex – Probă de lectură**. This book has Romanian language metadata.
@@ -10,8 +10,8 @@
    lookup window. On a button model, check **Change Primary Dictionary**.
 3. Press and hold a word. On a button model, use the five-way control to place
    the cursor before the word. Check the heading and the meaning in the table.
-4. Select **Kindledex RO–EN**. Repeat in the same passage. The headings should
-   match the Romanian edition. The definitions should appear in English.
+4. Select **Kindledex RO–EN**. Repeat in the same passage. Check the same seven headings in the
+   table. The definitions should appear in English.
 
 | Selected text | Expected heading | Meaning in this passage |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ After building the dictionaries, run the command below to create
 reading sample, source credits, and licenses.
 
 ```sh
-python device-test/build.py --compiler /path/to/kindling-cli
+target/release/kindledex kit
 ```
 
 The build tools use GPL-3.0-or-later. The ZIP includes the dictionary
