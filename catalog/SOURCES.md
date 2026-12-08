@@ -12,8 +12,10 @@
 Copyright © 2004–2026 [dexonline](https://dexonline.ro). DEX ’98 and ’96 are
 works of Academia Română, Institutul de Lingvistică, published by Editura
 Univers Enciclopedic. Kindledex groups definitions by headword and removes
-stress marks from lookup keys. The dexonline license explains the terms for
-the digital transcription and the rights of the original authors.
+stress marks from lookup keys. Dexonline offers its digital transcription under
+GPL-2.0-or-later. It credits the original dictionary authors and says that
+discussions with Academia Română could change the licensing position. Whether
+that grant covers redistribution of the original dictionary text remains uncertain.
 [Dexonline license](https://dexonline.ro/licenta)
 
 The Wiktionary text is the work of English and Romanian Wiktionary contributors.
