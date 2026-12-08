@@ -1,8 +1,8 @@
 # Kindledex
 
-Two Romanian lookup dictionaries for Kindle. Select *copiii* in a book and
-both editions open *copil*. RO–RO gives the Romanian definitions. RO–EN gives
-the English readings, including both *lake* and *varnish* for *lac*.
+Kindledex builds Romanian-Romanian and Romanian-English dictionaries for
+Kindle from dexonline, Wiktionary, and WordNet. Both editions index inflected
+forms so you can look up a word as it appears in a Romanian book.
 
 | Edition | Headwords | Indexed spellings |
 | --- | ---: | ---: |
