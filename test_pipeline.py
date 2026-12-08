@@ -33,7 +33,7 @@ class IngestionTest(unittest.TestCase):
             shutil.copy(pipeline.CATALOG / "WORDNET-LICENSE.txt", root)
             write_rows(data, "usage", [dict(id="oameni", counts=[dict(lemma="om", modern=3, historical=1)])])
             write_rows(data, "synsets", [dict(id="fixture", pos="n", words=[], ro="", translations=[], en="")])
-            (root / "manifest.json").write_text(json.dumps(manifest(data)))
+            (data / "manifest.json").write_text(json.dumps(manifest(data)))
             header = "edition\tword\tstate\tnote\n"
             reviews = root / "reviews.tsv"
             review = "en\tom\texcluded\tfixture\n"

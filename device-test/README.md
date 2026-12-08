@@ -36,11 +36,13 @@ dictionary menu, record that result separately. [Kindle guides by model](https:/
 
 ## Rebuild the test book
 
-Run from the repository root after building the dictionaries. The fixture has
-no cover. Its build skips the store submission check for a cover and retains
-the compiler's binary checks. The kit verifies the release checksums before
-packaging the files under `documents/`.
+After building the dictionaries, run the command below to create
+`dist/kindledex-kindle-test.zip` with both dictionaries, the Romanian
+reading sample, source credits, and licenses.
 
 ```sh
 python device-test/build.py --compiler /path/to/kindling-cli
 ```
+
+The build tools use GPL-3.0-or-later. The ZIP includes the dictionary
+credits and license texts in `catalog/`. [Kindledex source code](https://github.com/mach-kernel/kindledex)

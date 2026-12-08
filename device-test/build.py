@@ -45,6 +45,10 @@ def main():
         files.append((f"documents/{sample.name}", sample.read_bytes()))
         checksums = "".join(f"{digest(data)}  {name}\n" for name, data in files)
         files.extend([("SHA256SUMS", checksums.encode()), ("README.md", (HERE / "README.md").read_bytes())])
+        catalog = HERE.parent / "catalog"
+        for name in ("SOURCES.md", "COPYING", "CC-BY-SA-4.0.txt", "CC-BY-4.0.txt", "WORDNET-LICENSE.txt"):
+            files.append((f"catalog/{name}", (catalog / name).read_bytes()))
+        files.append(("LICENSE", (HERE.parent / "LICENSE").read_bytes()))
         bundle = stage / "kindledex-kindle-test.zip"
         with zipfile.ZipFile(bundle, "w") as archive:
             for name, data in files:

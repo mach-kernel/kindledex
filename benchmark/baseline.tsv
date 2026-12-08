@@ -1,0 +1,9 @@
+corpus	edition	scope	tokens	lemmas	matched	available_lemmas	imported_lemmas
+Nonstandard	en	all	15753	1620	8969	1380	1534
+Nonstandard	en	content	7190	1417	4173	1247	1357
+Nonstandard	ro	all	15753	1620	8493	1409	1534
+Nonstandard	ro	content	7190	1417	3918	1289	1357
+RRT	en	all	14541	3890	10860	3413	3619
+RRT	en	content	7951	3360	6227	3168	3260
+RRT	ro	all	14541	3890	11230	3298	3619
+RRT	ro	content	7951	3360	6413	3160	3260

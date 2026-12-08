@@ -1,19 +1,26 @@
-"""Prepare the pinned source snapshots as sorted, reviewable Git records."""
+"""Normalize the dictionary downloads into a local catalog."""
 
 from collections import defaultdict
 import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import tempfile
 import unicodedata
-
-from research.audit_exports import lookup_form, records
+import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
-CACHE = ROOT / "research/cache"
-AUDIT = ROOT / "research/dexonline-2026-12-05-audit.json"
+CACHE = ROOT / "build/sources"
+DEX_DATE = "2026-12-05"
+DEX_FILES = {
+    "definitions": "e2f3f6603d3496faf4b8af43324a561bff409962ca9de6296a4b62ec3fb8d7a5",
+    "entries": "fd3638d9581f2b68eae3544be75b91acafb22e80f89f003207ccbbd71106dd66",
+    "lexems": "2ba06b1e3e9b0db29806603d32c138fe9ce71586eae03752fc13d4a20bb9cb3a",
+    "edm": "3346a6ce3ffaea6f7fe2b7211fc612bbc0895d7abc7c5322802d76ce4a264680",
+    "elm": "3f278cf1bcf28615f255a1c525992a5c927a555618d4764e640447103086f3e3",
+}
 EN_SHA = "820a084160beef8856a268ebdc9488ba2a7f2c1aa62d18fb9484a006f0c0b652"
 EN_TRANSLATIONS_SHA = "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
 
@@ -37,6 +44,27 @@ def manifest(directory):
             for p in sorted(directory.glob("*/*.jsonl"))}
 
 
+def records(path):
+    with gzip.open(path, "rb") as stream:
+        context = ET.iterparse(stream, events=("start", "end"))
+        _, root = next(context)
+        depth = 0
+        for event, element in context:
+            if event == "start":
+                depth += 1
+            else:
+                if depth == 1:
+                    yield element
+                    root.clear()
+                depth -= 1
+
+
+def lookup_form(value):
+    # dexonline uses apostrophes to mark stress in exported morphology.
+    value = re.sub(r"(?<!\\)'", "", value).replace("\\'", "'")
+    return unicodedata.normalize("NFC", value)
+
+
 def write_rows(directory, name, rows):
     target = directory / name
     target.mkdir()
@@ -52,10 +80,8 @@ def write_rows(directory, name, rows):
 
 
 def import_dex(directory):
-    audit = json.loads(AUDIT.read_text())
-    files = {part: checked(CACHE / audit["snapshot_date"] / f"{part}.xml.gz", meta["sha256"])
-             for part, meta in audit["files"].items()}
-    sources = {item["id"] for item in audit["sources_with_definitions"]}
+    files = {part: checked(CACHE / DEX_DATE / f"{part}.xml.gz", digest)
+             for part, digest in DEX_FILES.items()}
     by_entry = defaultdict(set)
     by_lexeme = defaultdict(set)
     for e in records(files["edm"]):
@@ -66,7 +92,7 @@ def import_dex(directory):
     def definitions():
         for e in records(files["definitions"]):
             source = int(e.findtext("SourceId"))
-            if source not in sources or source not in (1, 2):
+            if source not in (1, 2):
                 raise ValueError(f"Unexpected source {source}")
             yield dict(id=int(e.get("id")), source=source, contributor=e.findtext("UserName"),
                        body=e.findtext("Text"))
@@ -156,7 +182,7 @@ if __name__ == "__main__":
     if output.exists():
         parser.error("output must be a fresh directory")
     output.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as stage:
+    with tempfile.TemporaryDirectory(prefix=".import-", dir=output.parent) as stage:
         data = Path(stage) / "data"
         data.mkdir()
         import_dex(data)
@@ -167,6 +193,7 @@ if __name__ == "__main__":
         wordnet(data)
         from import_rowikt import import_rowikt
         import_rowikt(data)
+        listing = json.dumps(manifest(data), indent=2) + "\n"
+        (data / "manifest.json").write_text(listing)
         data.rename(output)
-        print(json.dumps({str(Path("data") / Path(k).relative_to(output.name)): v
-                          for k, v in manifest(output).items()}, indent=2))
+        print(f"Prepared {output}")

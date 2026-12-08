@@ -36,11 +36,14 @@ TABLES = {
 
 
 def ingest():
-    manifest = json.loads((CATALOG / "manifest.json").read_text())
+    manifest_path = CATALOG / "data/manifest.json"
+    if not manifest_path.exists() and (CATALOG / "manifest.json").is_file():
+        manifest_path = CATALOG / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
     paths = sorted((CATALOG / "data").glob("*/*.jsonl"))
     actual = {str(p.relative_to(CATALOG)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     if actual != manifest:
-        raise ValueError("Catalog shards differ from the committed input manifest")
+        raise ValueError("Catalog shards differ from the imported source records")
     with duckdb.connect(str(DB)) as db:
         db.execute("BEGIN")
         for table, schema in TABLES.items():
@@ -66,7 +69,7 @@ def ingest():
         if db.execute("""SELECT count(*) FROM reviews ANTI JOIN word_status USING (word,edition)""").fetchone()[0]:
             raise ValueError("Review decision has no matching word")
         version = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                   (CATALOG / "manifest.json", CATALOG / "reviews.tsv", CATALOG / "views.sql",
+                   (manifest_path, CATALOG / "reviews.tsv", CATALOG / "views.sql",
                     CATALOG / "WORDNET-LICENSE.txt", Path(__file__))}
         db.execute("CREATE OR REPLACE TABLE catalog_version AS SELECT ? AS inputs",
                    [json.dumps(version, sort_keys=True)])
@@ -236,11 +239,13 @@ def render(db, edition, folder):
     if not names:
         raise ValueError(f"Empty edition: {edition}")
     notice = ('Copyright © 2004-2026 <a href="https://dexonline.ro">dexonline</a>. '
-              'DEX 1998 and 1996, Academia Română. GPL-2.0-or-later. Adapted for Kindle.'
-              if edition == "ro" else
-              'English Wiktionary contributors, Romanian entries. Extracted by Wiktextract via Kaikki. '
-              'Adapted under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
-              'Each entry links to its source article and contributor history via the history tab.')
+              'Romanian word forms from the public export. '
+              'DEX 1998 and 1996, Academia Română. '
+              '<a href="https://dexonline.ro/licenta">GPL-2.0-or-later</a>. Adapted for Kindle.')
+    if edition == "en":
+        notice += ('</p><p>English Wiktionary contributors, Romanian entries. Extracted by Wiktextract via Kaikki. '
+                   'Adapted under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+                   'Each entry links to its source article and contributor history via the history tab.')
     notice += ('</p><p>Romanian WordNet 3.0, Dan Tufiș and Verginica Barbu Mititelu, Romanian Academy, RACAI. '
                'Adapted for Kindle. Additional entries and translations from Romanian Wiktionary contributors, linked by revision. '
                'Usage counts from RRT, UAIC-RoDia, and SiMoNERo (Maria Mitrofan and Verginica Barbu Mititelu), UD 2.19. '
@@ -267,7 +272,7 @@ def export(compiler):
         raise ValueError("Install kindling-cli 0.46.3 or supply its path with --compiler")
     compiler = str(Path(compiler).resolve())
     check_files = [ROOT / "benchmark" / name for name in
-                   ("baseline.json", "observations.tsv", "score.sql", "score.py", "readback.py", "mobi.py")]
+                   ("baseline.tsv", "observations.tsv", "score.sql", "score.py", "readback.py", "mobi.py")]
     source_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     checks = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in check_files}
     subprocess.run([sys.executable, str(ROOT / "benchmark/score.py"), "--release"], check=True)

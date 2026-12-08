@@ -1,6 +1,7 @@
 """Score the current DuckDB export against the frozen external benchmark."""
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -41,19 +42,20 @@ def main():
         print("{corpus:12} {edition} {scope:8} {matched:5}/{tokens:5} {rate:6.2%}  "
               "lemma inventory {available_lemmas}/{lemmas}".format(**row, rate=row["matched"]/row["tokens"]))
     if args.check or args.release:
-        baseline = json.loads((HERE / "baseline.json").read_text())
-        for key in ("version","observations_sha256","sql_sha256"):
-            if baseline[key] != report[key]:
-                raise SystemExit("Benchmark changed. Version it before comparing scores.")
+        if (report["observations_sha256"] != "ecb4a2b5589be846d65c78059cb8d86d50df76b3530a4fa22fbc001abb257006"
+                or report["sql_sha256"] != "94e03944f74f8d7b439e3cba495ba845c3e212032c232ccf66645a1413986c13"):
+            raise SystemExit("Benchmark changed. Version it before comparing scores.")
+        with (HERE / "baseline.tsv").open() as source:
+            baseline = list(csv.DictReader(source, delimiter="\t"))
         def key(row):
             return row["corpus"], row["edition"], row["scope"]
         actual = {key(r): r for r in report["results"]}
-        if set(actual) != {key(r) for r in baseline["results"]}:
+        if set(actual) != {key(r) for r in baseline}:
             raise SystemExit("Benchmark slices changed")
-        for old in baseline["results"]:
+        for old in baseline:
             new = actual[key(old)]
-            if any(new[k] != old[k] for k in ("tokens", "lemmas")) or any(
-                new[k] < old[k] for k in ("matched", "available_lemmas", "imported_lemmas")
+            if any(new[k] != int(old[k]) for k in ("tokens", "lemmas")) or any(
+                new[k] < int(old[k]) for k in ("matched", "available_lemmas", "imported_lemmas")
             ):
                 raise SystemExit(f"Regression or denominator change: {key(old)}")
         if args.release:

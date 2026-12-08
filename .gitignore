@@ -4,6 +4,8 @@ build/
 dist/
 __pycache__/
 catalog/data/
+catalog/manifest.json
+.import-*/
 benchmark/observations.tsv
 *.duckdb
 *.duckdb.wal
