@@ -4,11 +4,28 @@ Romanian-Romanian and Romanian-English lookup dictionaries for Kindle, built fro
 
 ## Getting started
 
-**Build on Linux.** Install Git, curl, Rust 1.89 or later with Cargo, and the DuckDB CLI (tested with 1.5.4).
+Clone the repository. This skips the 217 MiB catalog download.
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/mach-kernel/kindledex.git
 cd kindledex
+```
+
+### Download the catalog with Git LFS
+
+Install Git LFS and the DuckDB CLI, then run these commands from the checkout.
+
+```sh
+git lfs install --local
+git lfs pull --include="catalog/kindledex.duckdb"
+duckdb -readonly catalog/kindledex.duckdb
+```
+
+### Build the Kindle dictionaries on Linux
+
+The build fetches its own source data. Install curl, Rust 1.89 or later with Cargo, and the DuckDB CLI (tested with 1.5.4).
+
+```sh
 cargo install --locked --version 0.46.3 kindling-mobi
 cargo run --locked --release -- build
 ```
@@ -20,7 +37,7 @@ The build writes both dictionaries to `dist/current/`.
 | `kindledex-ro-ro.mobi` | Romanian definitions | 140,742 | 1,211,996 |
 | `kindledex-ro-en.mobi` | English translations | 122,636 | 1,098,555 |
 
-**Install on Kindle.**
+### Install on Kindle
 
 1. Connect the Kindle by USB. Copy the desired MOBI file from `dist/current/` to `documents/dictionaries/` on the Kindle. If that folder is absent, use `documents/`.
 2. Eject the Kindle. Open a book whose language is set to Romanian.
@@ -29,14 +46,6 @@ The build writes both dictionaries to `dist/current/`.
 For button models and a Romanian test book, see the [device guide](device-test/README.md). Physical testing on 5th- and 6th-generation Kindles is pending.
 
 ## Catalog
-
-To query the published catalog without building the dictionaries, install Git LFS and the DuckDB CLI. From the checkout, run
-
-```sh
-git lfs install --local
-git lfs pull --include="catalog/kindledex.duckdb"
-duckdb -readonly catalog/kindledex.duckdb
-```
 
 - `word_status` lists content availability and review state by headword and edition.
 - `lookup_routes` maps each indexed spelling to its preferred headword.
