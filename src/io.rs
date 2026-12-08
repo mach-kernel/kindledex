@@ -128,8 +128,8 @@ pub fn sources() -> impl Iterator<Item = (&'static str, &'static str, &'static s
         })
 }
 
-pub fn fetch() -> Result<()> {
-    for (name, url, sha) in sources() {
+pub fn fetch(include: impl Fn(&str) -> bool) -> Result<()> {
+    for (name, url, sha) in sources().filter(|(name, _, _)| include(name)) {
         let path = Path::new(CACHE).join(name);
         if path.exists() {
             ensure!(digest(&path)? == sha, "cached input differs: {name}");

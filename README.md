@@ -4,6 +4,14 @@ Romanian-Romanian and Romanian-English lookup dictionaries for Kindle, built fro
 
 ## Getting started
 
+1. Download a dictionary from [Releases](https://github.com/mach-kernel/kindledex/releases/latest). Choose `kindledex-ro-ro.mobi` for Romanian definitions or `kindledex-ro-en.mobi` for English translations.
+2. Connect the Kindle to your computer with a USB data cable. Drag the MOBI into `documents/dictionaries/` on the Kindle drive. If that folder is absent, use `documents/`.
+3. Eject the Kindle. Open a Romanian-language book, select a word, and choose **Kindledex RO–RO** or **Kindledex RO–EN** in the lookup window.
+
+The release ZIP includes both dictionaries and a Romanian test book. Physical testing on 5th- and 6th-generation Kindles is pending. [Device guide](device-test/README.md)
+
+## Build from source
+
 Clone the repository. This skips the 217 MiB catalog download.
 
 ```sh
@@ -37,13 +45,7 @@ The build writes both dictionaries to `dist/current/`.
 | `kindledex-ro-ro.mobi` | Romanian definitions | 140,742 | 1,211,996 |
 | `kindledex-ro-en.mobi` | English translations | 122,636 | 1,098,555 |
 
-### Install on Kindle
-
-1. Connect the Kindle by USB. Copy the desired MOBI file from `dist/current/` to `documents/dictionaries/` on the Kindle. If that folder is absent, use `documents/`.
-2. Eject the Kindle. Open a book whose language is set to Romanian.
-3. Select a word and choose **Kindledex RO–RO** or **Kindledex RO–EN** in the lookup window.
-
-For button models and a Romanian test book, see the [device guide](device-test/README.md). Physical testing on 5th- and 6th-generation Kindles is pending.
+Pushing a version tag such as `v0.1.0` builds both MOBIs from that tag's LFS catalog. The release workflow checks lookup accuracy, reads back both indexes, and tests the sample book before publishing the files and `SHA256SUMS`.
 
 ## Catalog
 

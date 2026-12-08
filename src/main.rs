@@ -129,7 +129,7 @@ fn main() -> Result<()> {
     let reviews = Path::new("catalog/reviews.tsv");
     match args.command {
         Action::Build => {
-            io::fetch()?;
+            io::fetch(|_| true)?;
             let temp = tempfile::TempDir::new_in("build")?;
             let data = temp.path().join("data");
             import::normalize(&data)?;
@@ -137,7 +137,7 @@ fn main() -> Result<()> {
             corpus::freeze(Split::Dev)?;
             release::export(&args.compiler)
         }
-        Action::Fetch => io::fetch(),
+        Action::Fetch => io::fetch(|_| true),
         Action::Normalize { output } => import::normalize(&output),
         Action::Ingest { data } => db::ingest(db, &data, reviews),
         Action::Score { split } => {
@@ -145,6 +145,7 @@ fn main() -> Result<()> {
             db::score(split, split == Split::Dev)
         }
         Action::Export => {
+            io::fetch(|name| name.ends_with("-dev.conllu"))?;
             corpus::freeze(Split::Dev)?;
             release::export(&args.compiler)
         }

@@ -1,0 +1,71 @@
+name: Release Kindle dictionaries
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Install DuckDB
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir tools && cd tools
+          curl -fsSLo duckdb.zip --retry 3 https://github.com/duckdb/duckdb/releases/download/v1.5.4/duckdb_cli-linux-amd64.zip
+          echo "1f2fa724fb054b3dbe1a9cbd13de5b76997d850e7087ec762ba88db04e0180cf  duckdb.zip" | sha256sum --check
+          unzip -q duckdb.zip
+          chmod +x duckdb
+          echo "$PWD" >> "$GITHUB_PATH"
+
+      - name: Build from the tagged catalog and verify Kindle lookups
+        run: |
+          mkdir -p build
+          cp catalog/kindledex.duckdb build/kindledex.duckdb
+          rustup toolchain install 1.94.1 --profile minimal
+          cargo +1.94.1 install --locked --version 0.46.3 kindling-mobi
+          cargo +1.94.1 test --locked
+          cargo +1.94.1 build --locked --release
+          target/release/kindledex export
+          target/release/kindledex kit
+          cd dist
+          cp current/kindledex-ro-{ro,en}.mobi .
+          sha256sum -c current/SHA256SUMS
+          sha256sum kindledex-ro-{ro,en}.mobi kindledex-kindle-test.zip > SHA256SUMS
+
+      - name: Publish verified files
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          assets=(kindledex-ro-ro.mobi kindledex-ro-en.mobi kindledex-kindle-test.zip SHA256SUMS)
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null) || draft=missing
+          if [[ "$draft" = missing ]]; then
+            cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Download **kindledex-ro-ro.mobi** for Romanian definitions or **kindledex-ro-en.mobi** for English translations.
+
+          Connect the Kindle by USB. Copy the MOBI into \`documents/dictionaries/\` on the Kindle, or \`documents/\` if that folder is absent. Eject the device and select Kindledex when looking up a word in a Romanian book.
+
+          The optional ZIP contains both dictionaries, a Romanian test book, and the source licenses. [Device guide](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/device-test/README.md) · [Source credits and redistribution terms](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/catalog/SOURCES.md)
+          EOF
+            gh release create "$TAG" --verify-tag --draft --title "Kindledex $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          if [[ "$draft" != false ]]; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | sort > "$RUNNER_TEMP/remote.sums"
+          sha256sum "${assets[@]}" | sort | diff - "$RUNNER_TEMP/remote.sums"
+          if [[ "$draft" != false ]]; then
+            gh release edit "$TAG" --draft=false
+          fi
