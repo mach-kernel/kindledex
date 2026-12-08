@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "observations_sha256": "ecb4a2b5589be846d65c78059cb8d86d50df76b3530a4fa22fbc001abb257006",
+  "sql_sha256": "94e03944f74f8d7b439e3cba495ba845c3e212032c232ccf66645a1413986c13",
+  "dictionary": {
+    "manifest.json": "ec83e3f82440ea302727c56fe1d3e3616daee24fa1c77c1c5ccf6e78ec97ad60",
+    "pipeline.py": "a0bc7d89fb999382a3cb3fca06ead91bb196ec79823cfecd84d9e989f686fa32",
+    "reviews.tsv": "636a6f1f2d6c22ec5b52f493c78cf376ab0e85068266a4f5614e89ebb48462b3",
+    "views.sql": "08ae9464b70d7d5b7711c9fcd0ffcee44dcc13c7c0582d91792fe909a23acbb2"
+  },
+  "results": [
+    {
+      "corpus": "Nonstandard",
+      "edition": "en",
+      "scope": "all",
+      "tokens": 15753,
+      "matched": 8969,
+      "lemmas": 1620,
+      "imported_lemmas": 1534,
+      "available_lemmas": 1380,
+      "different_target": 3286,
+      "missing": 276,
+      "no_route": 3222
+    },
+    {
+      "corpus": "Nonstandard",
+      "edition": "en",
+      "scope": "content",
+      "tokens": 7190,
+      "matched": 4173,
+      "lemmas": 1417,
+      "imported_lemmas": 1357,
+      "available_lemmas": 1247,
+      "different_target": 821,
+      "missing": 149,
+      "no_route": 2047
+    },
+    {
+      "corpus": "Nonstandard",
+      "edition": "ro",
+      "scope": "all",
+      "tokens": 15753,
+      "matched": 8493,
+      "lemmas": 1620,
+      "imported_lemmas": 1534,
+      "available_lemmas": 1409,
+      "different_target": 3191,
+      "missing": 500,
+      "no_route": 3569
+    },
+    {
+      "corpus": "Nonstandard",
+      "edition": "ro",
+      "scope": "content",
+      "tokens": 7190,
+      "matched": 3918,
+      "lemmas": 1417,
+      "imported_lemmas": 1357,
+      "available_lemmas": 1289,
+      "different_target": 1046,
+      "missing": 152,
+      "no_route": 2074
+    },
+    {
+      "corpus": "RRT",
+      "edition": "en",
+      "scope": "all",
+      "tokens": 14541,
+      "matched": 10860,
+      "lemmas": 3890,
+      "imported_lemmas": 3619,
+      "available_lemmas": 3413,
+      "different_target": 2174,
+      "missing": 545,
+      "no_route": 962
+    },
+    {
+      "corpus": "RRT",
+      "edition": "en",
+      "scope": "content",
+      "tokens": 7951,
+      "matched": 6227,
+      "lemmas": 3360,
+      "imported_lemmas": 3260,
+      "available_lemmas": 3168,
+      "different_target": 818,
+      "missing": 224,
+      "no_route": 682
+    },
+    {
+      "corpus": "RRT",
+      "edition": "ro",
+      "scope": "all",
+      "tokens": 14541,
+      "matched": 11230,
+      "lemmas": 3890,
+      "imported_lemmas": 3619,
+      "available_lemmas": 3298,
+      "different_target": 1697,
+      "missing": 725,
+      "no_route": 889
+    },
+    {
+      "corpus": "RRT",
+      "edition": "ro",
+      "scope": "content",
+      "tokens": 7951,
+      "matched": 6413,
+      "lemmas": 3360,
+      "imported_lemmas": 3260,
+      "available_lemmas": 3160,
+      "different_target": 766,
+      "missing": 255,
+      "no_route": 517
+    }
+  ]
+}

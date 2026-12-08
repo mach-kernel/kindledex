@@ -1,0 +1,91 @@
+{
+  "snapshot_date": "2026-12-05",
+  "files": {
+    "sources": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-sources.xml.gz",
+      "compressed_bytes": 4733,
+      "sha256": "383ec222a1cc8da5c396e44c297cf02ef89fb082b422198f32d5a5540bea6249"
+    },
+    "definitions": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-definitions.xml.gz",
+      "compressed_bytes": 5365071,
+      "sha256": "e2f3f6603d3496faf4b8af43324a561bff409962ca9de6296a4b62ec3fb8d7a5"
+    },
+    "entries": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-entries.xml.gz",
+      "compressed_bytes": 2837538,
+      "sha256": "fd3638d9581f2b68eae3544be75b91acafb22e80f89f003207ccbbd71106dd66"
+    },
+    "lexems": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-lexems.xml.gz",
+      "compressed_bytes": 14040434,
+      "sha256": "2ba06b1e3e9b0db29806603d32c138fe9ce71586eae03752fc13d4a20bb9cb3a"
+    },
+    "edm": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-edm.xml.gz",
+      "compressed_bytes": 393132,
+      "sha256": "3346a6ce3ffaea6f7fe2b7211fc612bbc0895d7abc7c5322802d76ce4a264680"
+    },
+    "elm": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-elm.xml.gz",
+      "compressed_bytes": 1661782,
+      "sha256": "3f278cf1bcf28615f255a1c525992a5c927a555618d4764e640447103086f3e3"
+    },
+    "inflections": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-inflections.xml.gz",
+      "compressed_bytes": 1042,
+      "sha256": "75cfafad71064fedf920a27f209ea787cfaeb6f6ec770be2dc853b734bd0b5dc"
+    },
+    "abbrevs": {
+      "url": "https://dexonline.ro/static/download/xmldump/v5/2026-12-05-abbrevs.xml.gz",
+      "compressed_bytes": 101029,
+      "sha256": "2339bd0be01ff7102e5562996bc02c9cc4bf85e2599b4a7581b4d5122fadc5a9"
+    }
+  },
+  "source_catalog_records": 116,
+  "source_catalog_has_redistribution_flag": false,
+  "definition_records": 65535,
+  "deleted_definition_records": 0,
+  "sources_with_definitions": [
+    {
+      "id": 1,
+      "definitions": 60699,
+      "ShortName": "DEX '98",
+      "Name": "Dicționarul explicativ al limbii române, ediția a II-a",
+      "Author": "Academia Română, Institutul de Lingvistică",
+      "Publisher": "Editura Univers Enciclopedic",
+      "Year": "1998"
+    },
+    {
+      "id": 2,
+      "definitions": 4836,
+      "ShortName": "DEX '96",
+      "Name": "Dicționarul explicativ al limbii române, ediția a II-a",
+      "Author": "Academia Română, Institutul de Lingvistică",
+      "Publisher": "Editura Univers Enciclopedic",
+      "Year": "1996"
+    }
+  ],
+  "entry_records": 254727,
+  "entry_definition_mappings": 76649,
+  "invalid_entry_definition_mappings": 0,
+  "definitions_without_entry_mapping": 0,
+  "entries_with_public_definition": 71475,
+  "entry_lexeme_mappings": 321943,
+  "entry_lexeme_mappings_missing_entry": 0,
+  "lexeme_records": 321341,
+  "mapped_lexemes_missing_record": 0,
+  "inflected_form_rows_all_lexemes": 2280008,
+  "lexemes_linked_to_public_definitions": 114651,
+  "linked_lexemes_with_inflections": 114651,
+  "distinct_linked_lemma_spellings_nfc_without_stress": 107376,
+  "inflected_form_rows_linked_to_public_definitions": 1198047,
+  "distinct_linked_inflected_spellings_nfc_without_stress": 790768,
+  "distinct_linked_lemma_or_inflected_spellings": 790811,
+  "notes": [
+    "Counts are source records and spellings, not validated dictionary entries or senses.",
+    "Morphology outside the public-definition subset does not imply definition rights.",
+    "The XML Source catalog omits canDistribute; definitions are filtered upstream.",
+    "Lookup spelling counts remove unescaped stress apostrophes and preserve escaped literal apostrophes."
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="uid">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="uid">kindledex-romanian-device-test-v1</dc:identifier>
+    <dc:title>Kindledex – Probă de lectură</dc:title>
+    <dc:language>ro</dc:language>
+    <dc:creator>Kindledex</dc:creator>
+  </metadata>
+  <manifest>
+    <item id="sample" href="sample.xhtml" media-type="application/xhtml+xml"/>
+    <item id="toc" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+  </manifest>
+  <spine toc="toc"><itemref idref="sample"/></spine>
+</package>

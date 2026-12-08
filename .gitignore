@@ -1,0 +1,10 @@
+research/cache/
+research/tools/
+build/
+dist/
+__pycache__/
+catalog/data/
+benchmark/observations.tsv
+*.duckdb
+*.duckdb.wal
+*.mobi
